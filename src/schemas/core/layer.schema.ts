@@ -107,7 +107,7 @@ export const revisionObjectSchema = z
     minHorizontalAccuracyCE90: partObjectSchema.shape.horizontalAccuracyCE90,
     srs: z.literal('4326'),
     srsName: z.literal('WGS84GEO'),
-    region: z.array(z.string().min(1)).min(1),
+    regions: z.array(z.string().min(1)).min(1),
     classification: z
       .string()
       .regex(new RegExp(CORE_VALIDATIONS.classification.pattern), { message: 'Classification value must be between 0 and 100' }),

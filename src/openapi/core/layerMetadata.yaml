@@ -118,7 +118,7 @@ components:
     ProductBoundingBox:
       type: string
       pattern: "^-?(0|[1-9]\\d*)(\\.\\d*)?,-?(0|[1-9]\\d*)(\\.\\d*)?,-?(0|[1-9]\\d*)(\\.\\d*)?,-?(0|[1-9]\\d*)(\\.\\d*)?$"
-    Region:
+    Regions:
       type: array
       items:
         type: string

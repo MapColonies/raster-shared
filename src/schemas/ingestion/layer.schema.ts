@@ -15,7 +15,7 @@ export const newRasterLayerMetadataSchema = baseRasterLayerMetadataSchema
       producerName: true,
       productName: true,
       productSubType: true,
-      region: true,
+      regions: true,
       scale: true,
       srs: true,
       srsName: true,
