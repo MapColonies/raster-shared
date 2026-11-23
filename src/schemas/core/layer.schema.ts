@@ -9,6 +9,8 @@ import { fsStorageSchema, redisStorageSchema, s3StorageSchema } from './storage.
 
 const layerIdSchema = z.string().uuid();
 const revisionIdSchema = z.string().uuid();
+const productVersionMajorSchema = z.number().int().min(1);
+const productVersionMinorSchema = z.number().int().min(0);
 
 const redisTilesetStorageParamsSchema = z.object({ ttl: z.number().int().min(0).optional() }).strict();
 
@@ -35,19 +37,31 @@ export const layerSchema = z
   .strict()
   .describe('layerSchema');
 
+export const revisionVersionSchema = z
+  .object({
+    productVersionMajor: productVersionMajorSchema,
+    productVersionMinor: productVersionMinorSchema,
+  })
+  .strict()
+  .describe('revisionVersionSchema');
+
 export const layerRevisionObjectSchema = z
   .object({
     layerId: layerIdSchema,
-    currentRevisionId: revisionIdSchema,
-    rollbackRevisionId: revisionIdSchema.optional(),
+    currentVersion: revisionVersionSchema,
+    rollbackVersion: revisionVersionSchema.nullable(),
   })
   .strict()
   .describe('layerRevisionObjectSchema');
 
 export const layerRevisionSchema = layerRevisionObjectSchema
-  .refine(({ currentRevisionId, rollbackRevisionId }) => currentRevisionId !== rollbackRevisionId, {
-    message: 'Current revision id should be different from rollback revision id',
-  })
+  .refine(
+    ({ currentVersion, rollbackVersion }) => rollbackVersion === null || rollbackVersion.productVersionMajor < currentVersion.productVersionMajor,
+    {
+      message: 'Rollback version should have a lower major version than the current version',
+      path: ['rollbackVersion', 'productVersionMajor'],
+    }
+  )
   .describe('layerRevisionSchema');
 
 export const linkSchema = z
@@ -95,8 +109,8 @@ export const revisionObjectSchema = z
   .object({
     id: revisionIdSchema,
     layerId: layerIdSchema,
-    productVersionMajor: z.number().int().min(1),
-    productVersionMinor: z.number().int().min(0),
+    productVersionMajor: productVersionMajorSchema,
+    productVersionMinor: productVersionMinorSchema,
     ingestionDateUTC: z.coerce.date(),
     updateDateUTC: z.coerce.date(),
     maxResolutionDeg: partObjectSchema.shape.resolutionDegree,
