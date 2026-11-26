@@ -91,21 +91,20 @@ export const tilesetBaseSchema = z
   .strict()
   .describe('tilesetBaseSchema');
 
-export const tilesetSchema = z
-  .discriminatedUnion('storageProvider', [
-    tilesetBaseSchema
-      .merge(fsStorageSchema.pick({ storageProvider: true }))
-      .merge(z.object({ storageParams: fsStorageSchema.omit({ storageProvider: true }) }))
-      .strict(),
-    tilesetBaseSchema
-      .merge(s3StorageSchema.pick({ storageProvider: true }))
-      .merge(z.object({ storageParams: s3StorageSchema.omit({ storageProvider: true }) }))
-      .strict(),
-    tilesetBaseSchema
-      .merge(redisStorageSchema.pick({ storageProvider: true }))
-      .merge(z.object({ storageParams: redisStorageSchema.omit({ storageProvider: true }).merge(redisTilesetStorageParamsSchema) }))
-      .strict(),
-  ])
+export const tilesetSchema = tilesetBaseSchema
+  .merge(
+    z.object({
+      storage: z
+        .discriminatedUnion('storageProvider', [
+          fsStorageSchema.pick({ storageProvider: true }).merge(z.object({ storageParams: fsStorageSchema.omit({ storageProvider: true }) })),
+          s3StorageSchema.pick({ storageProvider: true }).merge(z.object({ storageParams: s3StorageSchema.omit({ storageProvider: true }) })),
+          redisStorageSchema
+            .pick({ storageProvider: true })
+            .merge(z.object({ storageParams: redisStorageSchema.omit({ storageProvider: true }).merge(redisTilesetStorageParamsSchema) })),
+        ])
+        .optional(),
+    })
+  )
   .describe('tilesetSchema');
 
 export const revisionObjectSchema = z
