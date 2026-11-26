@@ -83,7 +83,10 @@ export const tilesetBaseSchema = z
     tileMimeFormat: tilesMimeFormatSchema,
     tileOutputFormat: z.nativeEnum(TileOutputFormat),
     upscaleZoomLevels: z.number().int().min(0).max(MAX_ZOOM_LEVEL).optional(),
-    grids: z.array(z.string().min(1)).refine((grids) => grids.every((grid) => GEODETIC_GRIDS.includes(grid)), { message: 'Grid is unsupported' }),
+    grids: z
+      .array(z.string().min(1))
+      .min(1)
+      .refine((grids) => grids.every((grid) => GEODETIC_GRIDS.includes(grid)), { message: 'Grid is unsupported' }),
   })
   .strict()
   .describe('tilesetBaseSchema');
