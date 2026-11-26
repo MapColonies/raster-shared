@@ -18,6 +18,15 @@ export const RasterProductTypes = pickEnum(ProductType, [
   'RASTER_VECTOR_BEST',
 ]);
 
+export const RevisionState = {
+  ACTIVE: 'ACTIVE',
+  SUPERSEDED: 'SUPERSEDED',
+  REVERTED: 'REVERTED',
+  DELETED: 'DELETED',
+} as const;
+
+export type RevisionState = (typeof RevisionState)[keyof typeof RevisionState];
+
 export const GEODETIC_GRIDS: readonly string[] = ['WorldCRS84'];
 
 export type RasterProductTypes = (typeof RasterProductTypes)[keyof typeof RasterProductTypes];

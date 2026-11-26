@@ -1,6 +1,6 @@
 import { RasterLinkType, RecordStatus, RecordType } from '@map-colonies/types';
 import { z, type ZodType } from 'zod';
-import { CORE_VALIDATIONS, GEODETIC_GRIDS, MAX_ZOOM_LEVEL, RasterProductTypes, TileOutputFormat, Transparency } from '../../constants';
+import { CORE_VALIDATIONS, GEODETIC_GRIDS, MAX_ZOOM_LEVEL, RevisionState, RasterProductTypes, TileOutputFormat, Transparency } from '../../constants';
 import { multiPolygonSchema, polygonSchema } from './geo.schema';
 import { urlSchema } from './link.schema';
 import { tilesMimeFormatSchema } from './mime.schema';
@@ -109,6 +109,7 @@ export const revisionObjectSchema = z
   .object({
     id: revisionIdSchema,
     layerId: layerIdSchema,
+    revisionState: z.nativeEnum(RevisionState),
     productVersionMajor: productVersionMajorSchema,
     productVersionMinor: productVersionMinorSchema,
     ingestionDateUTC: z.coerce.date(),
