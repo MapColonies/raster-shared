@@ -113,6 +113,7 @@ export const revisionObjectSchema = z
     id: revisionIdSchema,
     layerId: layerIdSchema,
     revisionState: z.nativeEnum(RevisionState),
+    ingestionCycle: z.number().int().min(1),
     productVersionMajor: productVersionMajorSchema,
     productVersionMinor: productVersionMinorSchema,
     ingestionDateUTC: z.coerce.date(),
