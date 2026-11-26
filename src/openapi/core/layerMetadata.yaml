@@ -81,7 +81,7 @@ components:
       description: Min horizontal accuracy of layer in meters
     ProductId:
       type: string
-      pattern: ^[A-Za-z]{1}[A-Za-z0-9_]{0,37}$
+      pattern: ^[A-Za-z]{1}[A-Za-z0-9_]{0,36}$
       description: Layer's external identifier, must start with a letter and contain only letters, numbers and underscores
       example: BLUE_MARBLE
     ProductName:

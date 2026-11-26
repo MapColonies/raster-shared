@@ -24,7 +24,7 @@ import { layerSchema, linkSchema, revisionSchema, tilesetSchema, layerRevisionSc
  *   - Must start with a letter
  *   - Can contain only letters, numbers and underscores
  *   - Maximum length of 38 characters
- *   - Pattern: ^[A-Za-z]{1}[A-Za-z0-9_]{0,37}$
+ *   - Pattern: ^[A-Za-z]{1}[A-Za-z0-9_]{0,36}$
  * - The RasterProductType must be one of these valid raster types:
  *   - Orthophoto
  *   - OrthophotoHistory
