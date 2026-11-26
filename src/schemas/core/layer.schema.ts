@@ -134,7 +134,7 @@ export const revisionObjectSchema = z
     productName: z.string().min(1),
     productSubType: z.string().min(1).optional(),
     producerName: z.string().min(1).optional(),
-    scale: z.number().min(CORE_VALIDATIONS.scale.min).max(CORE_VALIDATIONS.scale.max).optional(),
+    scale: z.number().int().min(CORE_VALIDATIONS.scale.min).max(CORE_VALIDATIONS.scale.max).optional(),
     keywords: z.array(z.string().min(1)).optional(),
     footprint: polygonSchema.or(multiPolygonSchema),
   })
