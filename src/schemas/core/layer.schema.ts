@@ -37,33 +37,6 @@ export const layerSchema = z
   .strict()
   .describe('layerSchema');
 
-export const revisionVersionSchema = z
-  .object({
-    productVersionMajor: productVersionMajorSchema,
-    productVersionMinor: productVersionMinorSchema,
-  })
-  .strict()
-  .describe('revisionVersionSchema');
-
-export const layerRevisionObjectSchema = z
-  .object({
-    layerId: layerIdSchema,
-    currentVersion: revisionVersionSchema,
-    rollbackVersion: revisionVersionSchema.nullable(),
-  })
-  .strict()
-  .describe('layerRevisionObjectSchema');
-
-export const layerRevisionSchema = layerRevisionObjectSchema
-  .refine(
-    ({ currentVersion, rollbackVersion }) => rollbackVersion === null || rollbackVersion.productVersionMajor < currentVersion.productVersionMajor,
-    {
-      message: 'Rollback version should have a lower major version than the current version',
-      path: ['rollbackVersion', 'productVersionMajor'],
-    }
-  )
-  .describe('layerRevisionSchema');
-
 export const linkSchema = z
   .object({
     id: z.string().uuid(),
