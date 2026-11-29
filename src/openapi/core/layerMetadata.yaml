@@ -109,17 +109,11 @@ components:
       type: string
       description: Layer's sub type
       minLength: 1
-    ProductBBox:
-      type: string
-      pattern: ^-?(0|[1-9]\d*)(\.\d*)?,-?(0|[1-9]\d*)(\.\d*)?,-?(0|[1-9]\d*)(\.\d*)?,-?(0|[1-9]\d*)(\.\d*)?$
     ProducerName:
       type: string
       default: IDFMU
       description: Layer's producer name default to 'IDFMU'
       minLength: 1
-    ProductBoundingBox:
-      type: string
-      pattern: "^-?(0|[1-9]\\d*)(\\.\\d*)?,-?(0|[1-9]\\d*)(\\.\\d*)?,-?(0|[1-9]\\d*)(\\.\\d*)?,-?(0|[1-9]\\d*)(\\.\\d*)?$"
     Regions:
       type: array
       items:
