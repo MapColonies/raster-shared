@@ -61,7 +61,6 @@ export const tilesetBaseSchema = z
       .min(1)
       .refine((grids) => grids.every((grid) => GEODETIC_GRIDS.includes(grid)), { message: 'Grid is unsupported' }),
   })
-  .strict()
   .describe('tilesetBaseSchema');
 
 export const tilesetSchema = tilesetBaseSchema
@@ -78,6 +77,7 @@ export const tilesetSchema = tilesetBaseSchema
         .optional(),
     })
   )
+  .strict()
   .describe('tilesetSchema');
 
 export const revisionObjectSchema = z
