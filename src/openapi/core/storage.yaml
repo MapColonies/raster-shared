@@ -16,13 +16,14 @@ components:
       example: BLUE_MARBLE-Orthophoto-redis_WorldCRS84
     RedisTtl:
       type: integer
+      format: int32
       minimum: 0
       description: Time to live, in seconds
       example: 86400
     S3Bucket:
       type: string
-      minLength: 1
-      description: S3 bucket that holds the tiles
+      pattern: ^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$
+      description: S3 bucket that holds the tiles, following S3 bucket naming rules
     StorageProvider:
       type: string
       enum:

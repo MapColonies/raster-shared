@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { StorageProvider } from '../../constants/core/constants';
+import { CORE_VALIDATIONS, StorageProvider } from '../../constants/core/constants';
 
 export const s3BucketSchema = z.object({
-  bucket: z.string().min(1),
+  bucket: z.string().regex(new RegExp(CORE_VALIDATIONS.s3Bucket.pattern), { message: CORE_VALIDATIONS.s3Bucket.description }),
 });
 
 export const redisPrefixSchema = z.object({
