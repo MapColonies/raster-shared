@@ -1,0 +1,38 @@
+openapi: '3.0.1'
+info:
+  title: Tileset definitions
+  version: 1.0.0
+components:
+  schemas:
+    DisplayPath:
+      type: string
+      format: uuid
+      description: Path segment under which the tiles are served
+    Grid:
+      type: string
+      enum:
+        - WorldCRS84
+      description: Tiling grid
+    Grids:
+      type: array
+      minItems: 1
+      items:
+        $ref: '#/components/schemas/Grid'
+      description: Tiling grids of the tileset. When omitted, the service serving the tiles uses its default grids.
+    TileMimeFormat:
+      type: string
+      enum:
+        - image/png
+        - image/jpeg
+      description: Media type of the served tiles
+    TileOutputFormat:
+      type: string
+      enum:
+        - PNG
+        - JPEG
+      description: Image format of the stored tiles
+    UpscaleZoomLevels:
+      type: integer
+      minimum: 0
+      maximum: 22
+      description: Number of zoom levels above the highest stored one that are served by upscaling
