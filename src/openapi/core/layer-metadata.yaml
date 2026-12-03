@@ -15,21 +15,11 @@ components:
     Description:
       type: string
       description: Layer's description
-    Keywords:
-      type: array
-      items:
-        type: string
-        minLength: 1
-      description: Layer's keywords
     Footprint:
       type: object
       oneOf:
         - $ref: '../core/geojson.yaml#/components/schemas/Polygon'
         - $ref: '../core/geojson.yaml#/components/schemas/MultiPolygon'
-    IngestionDate:
-      type: string
-      description: Ingestion date
-      format: date-time
     ImagingTimeBeginUTC:
       type: string
       description: Oldest imaging date
@@ -38,47 +28,62 @@ components:
       type: string
       description: Latest imaging date
       format: date-time
+    IngestionDate:
+      type: string
+      description: Ingestion date
+      format: date-time
+    Keywords:
+      type: array
+      items:
+        type: string
+        minLength: 1
+      description: Layer's keywords
     LayerId:
       type: string
       format: uuid
       description: Layer's identifier
       example: c52d8189-7e07-456a-8c6b-53859523c3e9
-    MaxResolutionDeg:
-      type: number
-      minimum: 0.000000167638063430786
-      maximum: 0.703125
-      format: double
-      description: Max resolution of layer in degrees/pixel
-    MinResolutionDeg:
-      type: number
-      minimum: 0.000000167638063430786
-      maximum: 0.703125
-      format: double
-      description: Min resolution of layer in degrees/pixel
-    MaxResolutionMeter:
-      type: number
-      minimum: 0.0185
-      maximum: 78271.52
-      format: double
-      description: Max (rounded) resolution of layer in meters/pixel
-    MinResolutionMeter:
-      type: number
-      minimum: 0.0185
-      maximum: 78271.52
-      format: double
-      description: Min (rounded) resolution of layer in meters/pixel
     MaxHorizontalAccuracyCE90:
       type: number
       minimum: 0.01
       maximum: 4000
       format: double
       description: Max horizontal accuracy of layer in meters
+    MaxResolutionDeg:
+      type: number
+      minimum: 0.000000167638063430786
+      maximum: 0.703125
+      format: double
+      description: Max resolution of layer in degrees/pixel
+    MaxResolutionMeter:
+      type: number
+      minimum: 0.0185
+      maximum: 78271.52
+      format: double
+      description: Max (rounded) resolution of layer in meters/pixel
     MinHorizontalAccuracyCE90:
       type: number
       minimum: 0.01
       maximum: 4000
       format: double
       description: Min horizontal accuracy of layer in meters
+    MinResolutionDeg:
+      type: number
+      minimum: 0.000000167638063430786
+      maximum: 0.703125
+      format: double
+      description: Min resolution of layer in degrees/pixel
+    MinResolutionMeter:
+      type: number
+      minimum: 0.0185
+      maximum: 78271.52
+      format: double
+      description: Min (rounded) resolution of layer in meters/pixel
+    ProducerName:
+      type: string
+      default: IDFMU
+      description: Layer's producer name default to 'IDFMU'
+      minLength: 1
     ProductId:
       type: string
       pattern: ^[A-Za-z]{1}[A-Za-z0-9_]{0,36}$
@@ -88,10 +93,17 @@ components:
       type: string
       description: Layer's external name
       minLength: 1
-    ProductVersion:
+    ProductStatus:
       type: string
-      pattern: ^[1-9]\d*\.(0|[1-9]\d*)$
-      description: Layer's version
+      enum:
+        - PUBLISHED
+        - UNPUBLISHED
+        - BEING_DELETED
+      description: Layer's publication status
+    ProductSubType:
+      type: string
+      description: Layer's sub type
+      minLength: 1
     ProductType:
       type: string
       enum:
@@ -105,15 +117,19 @@ components:
         - RasterVector
         - RasterVectorBest
       description: Layer's type, list of raster product types
-    ProductSubType:
+    ProductVersion:
       type: string
-      description: Layer's sub type
-      minLength: 1
-    ProducerName:
-      type: string
-      default: IDFMU
-      description: Layer's producer name default to 'IDFMU'
-      minLength: 1
+      pattern: ^[1-9]\d*\.(0|[1-9]\d*)$
+      description: Layer's version
+    ProductVersionMajor:
+      type: integer
+      format: int64
+      minimum: 1
+      description: Major part of the layer's version
+    ProductVersionMinor:
+      type: integer
+      minimum: 0
+      description: Minor part of the layer's version
     Regions:
       type: array
       items:
@@ -121,6 +137,10 @@ components:
         minLength: 1
       minItems: 1
       description: List of layer's regions
+    Scale:
+      type: integer
+      minimum: 0
+      maximum: 100000000
     Sensors:
       type: array
       items:
@@ -128,10 +148,6 @@ components:
         pattern: ^([^\s])(.*[^\s])?$
       minItems: 1
       description: Layer sensors list
-    Scale:
-      type: integer
-      minimum: 0
-      maximum: 100000000
     Srs:
       type: string
       enum:
@@ -153,3 +169,7 @@ components:
       description: Layer's record type, only supports 'RECORD_RASTER'
       enum:
         - RECORD_RASTER
+    UpdateDateUTC:
+      type: string
+      format: date-time
+      description: Last update date (UTC)

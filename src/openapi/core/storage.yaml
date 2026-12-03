@@ -1,0 +1,33 @@
+openapi: '3.0.1'
+info:
+  title: Storage definitions
+  version: 1.0.0
+components:
+  schemas:
+    FsSubPath:
+      type: string
+      minLength: 1
+      description: Path of the tiles, relative to the file system storage root
+      example: output/tiles
+    RedisPrefix:
+      type: string
+      minLength: 1
+      description: Full Redis key prefix
+      example: BLUE_MARBLE-Orthophoto-redis_WorldCRS84
+    RedisTtl:
+      type: integer
+      format: int32
+      minimum: 0
+      description: Time to live, in seconds
+      example: 86400
+    S3Bucket:
+      type: string
+      pattern: ^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$
+      description: S3 bucket that holds the tiles, following S3 bucket naming rules
+    StorageProvider:
+      type: string
+      enum:
+        - FS
+        - S3
+        - REDIS
+      description: Storage the tiles are kept in

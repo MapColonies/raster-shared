@@ -12,7 +12,9 @@ const revisionIdSchema = z.string().uuid();
 const productVersionMajorSchema = z.number().int().min(1);
 const productVersionMinorSchema = z.number().int().min(0);
 
-const redisTilesetStorageParamsSchema = z.object({ ttl: z.number().int().min(0).optional() }).strict();
+const redisTilesetStorageParamsSchema = z
+  .object({ ttl: z.number().int().min(CORE_VALIDATIONS.redisTtl.min).max(CORE_VALIDATIONS.redisTtl.max).optional() })
+  .strict();
 
 export const productTypeSchema: ZodType<RasterProductTypes> = z.nativeEnum(RasterProductTypes);
 export const resourceIdSchema = z

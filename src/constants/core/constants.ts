@@ -72,6 +72,10 @@ export const CORE_VALIDATIONS = {
     pattern: '^[1-9]\\d*\\.(0|[1-9]\\d*)$',
     description: 'Product version in the format "x.y", e.g. "1.0"',
   },
+  redisTtl: {
+    min: 0,
+    max: 2147483647,
+  },
   resolutionDeg: {
     min: zoomLevelToResolutionDeg(22) as number, //best resolution
     max: zoomLevelToResolutionDeg(0) as number, //worst resolution
@@ -79,6 +83,11 @@ export const CORE_VALIDATIONS = {
   resolutionMeter: {
     min: zoomLevelToResolutionMeter(22) as number,
     max: zoomLevelToResolutionMeter(0) as number,
+  },
+  s3Bucket: {
+    pattern: '^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$',
+    description:
+      'S3 bucket name must be 3-63 characters of lowercase letters, numbers, dots and hyphens, starting and ending with a letter or number',
   },
   scale: {
     min: 0,
