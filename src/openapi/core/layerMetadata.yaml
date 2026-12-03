@@ -16,7 +16,10 @@ components:
       type: string
       description: Layer's description
     Keywords:
-      type: string
+      type: array
+      items:
+        type: string
+        minLength: 1
       description: Layer's keywords
     Footprint:
       type: object
@@ -78,7 +81,7 @@ components:
       description: Min horizontal accuracy of layer in meters
     ProductId:
       type: string
-      pattern: ^[A-Za-z]{1}[A-Za-z0-9_]{0,37}$
+      pattern: ^[A-Za-z]{1}[A-Za-z0-9_]{0,36}$
       description: Layer's external identifier, must start with a letter and contain only letters, numbers and underscores
       example: BLUE_MARBLE
     ProductName:
@@ -87,7 +90,7 @@ components:
       minLength: 1
     ProductVersion:
       type: string
-      pattern: ^[1-9]\d*(\.(0|[1-9]\d?))?$
+      pattern: ^[1-9]\d*\.(0|[1-9]\d*)$
       description: Layer's version
     ProductType:
       type: string
@@ -105,17 +108,13 @@ components:
     ProductSubType:
       type: string
       description: Layer's sub type
-    ProductBBox:
-      type: string
-      pattern: ^-?(0|[1-9]\d*)(\.\d*)?,-?(0|[1-9]\d*)(\.\d*)?,-?(0|[1-9]\d*)(\.\d*)?,-?(0|[1-9]\d*)(\.\d*)?$
+      minLength: 1
     ProducerName:
       type: string
       default: IDFMU
       description: Layer's producer name default to 'IDFMU'
-    ProductBoundingBox:
-      type: string
-      pattern: "^-?(0|[1-9]\\d*)(\\.\\d*)?,-?(0|[1-9]\\d*)(\\.\\d*)?,-?(0|[1-9]\\d*)(\\.\\d*)?,-?(0|[1-9]\\d*)(\\.\\d*)?$"
-    Region:
+      minLength: 1
+    Regions:
       type: array
       items:
         type: string

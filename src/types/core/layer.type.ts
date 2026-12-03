@@ -1,4 +1,6 @@
+import type z from 'zod';
 import { RasterProductTypes } from '../../constants';
+import { layerSchema, linkSchema, revisionSchema, tilesetSchema } from '../../schemas/core/layer.schema';
 
 /**
  * Represents a layer name composed of a resourceId (equivalent to productId) and RasterProductType, joined by a hyphen.
@@ -22,7 +24,7 @@ import { RasterProductTypes } from '../../constants';
  *   - Must start with a letter
  *   - Can contain only letters, numbers and underscores
  *   - Maximum length of 38 characters
- *   - Pattern: ^[A-Za-z]{1}[A-Za-z0-9_]{0,37}$
+ *   - Pattern: ^[A-Za-z]{1}[A-Za-z0-9_]{0,36}$
  * - The RasterProductType must be one of these valid raster types:
  *   - Orthophoto
  *   - OrthophotoHistory
@@ -73,3 +75,8 @@ export interface LayerNameFormats {
   polygonPartsEntityName: PolygonPartsEntityName;
   layerName: LayerName;
 }
+
+export type Layer = z.infer<typeof layerSchema>;
+export type Link = z.infer<typeof linkSchema>;
+export type Tileset = z.infer<typeof tilesetSchema>;
+export type Revision = z.infer<typeof revisionSchema>;
