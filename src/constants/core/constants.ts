@@ -59,6 +59,9 @@ export const CORE_VALIDATIONS = {
     min: 0.01,
     max: 4000,
   },
+  ingestionCycle: {
+    min: 1,
+  },
   polygonPartsEntityName: {
     pattern: '^[a-z][a-z0-9_]{0,61}[a-z0-9]$',
     description:
@@ -72,6 +75,16 @@ export const CORE_VALIDATIONS = {
     pattern: '^[1-9]\\d*\\.(0|[1-9]\\d*)$',
     description: 'Product version in the format "x.y", e.g. "1.0"',
   },
+  productVersionMajor: {
+    min: 1,
+  },
+  productVersionMinor: {
+    min: 0,
+  },
+  redisTtl: {
+    min: 0,
+    max: 2147483647,
+  },
   resolutionDeg: {
     min: zoomLevelToResolutionDeg(22) as number, //best resolution
     max: zoomLevelToResolutionDeg(0) as number, //worst resolution
@@ -79,6 +92,11 @@ export const CORE_VALIDATIONS = {
   resolutionMeter: {
     min: zoomLevelToResolutionMeter(22) as number,
     max: zoomLevelToResolutionMeter(0) as number,
+  },
+  s3Bucket: {
+    pattern: '^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$',
+    description:
+      'S3 bucket name must be 3-63 characters of lowercase letters, numbers, dots and hyphens, starting and ending with a letter or number',
   },
   scale: {
     min: 0,
@@ -100,6 +118,15 @@ export const HASH_ALGORITHMS = ['XXH64'] as const;
 export type HashAlgorithm = (typeof HASH_ALGORITHMS)[number];
 
 export const MAX_ZOOM_LEVEL = 22;
+
+/* eslint-disable @typescript-eslint/naming-convention */
+export const SRS = {
+  4326: {
+    code: '4326',
+    name: 'WGS84GEO',
+  },
+} as const satisfies Record<number, { code: string; name: string }>;
+/* eslint-enable @typescript-eslint/naming-convention */
 
 /* eslint-disable @typescript-eslint/naming-convention */
 export const SourceType = {

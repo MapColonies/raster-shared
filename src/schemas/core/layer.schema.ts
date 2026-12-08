@@ -1,6 +1,15 @@
 import { RasterLinkType, RecordStatus, RecordType } from '@map-colonies/types';
 import { z, type ZodType } from 'zod';
-import { CORE_VALIDATIONS, GEODETIC_GRIDS, MAX_ZOOM_LEVEL, RevisionState, RasterProductTypes, TileOutputFormat, Transparency } from '../../constants';
+import {
+  CORE_VALIDATIONS,
+  GEODETIC_GRIDS,
+  MAX_ZOOM_LEVEL,
+  RevisionState,
+  RasterProductTypes,
+  TileOutputFormat,
+  Transparency,
+  SRS,
+} from '../../constants';
 import { multiPolygonSchema, polygonSchema } from './geo.schema';
 import { urlSchema } from './link.schema';
 import { tilesMimeFormatSchema } from './mime.schema';
@@ -9,10 +18,12 @@ import { fsStorageSchema, redisStorageSchema, s3StorageSchema } from './storage.
 
 const layerIdSchema = z.string().uuid();
 const revisionIdSchema = z.string().uuid();
-const productVersionMajorSchema = z.number().int().min(1);
-const productVersionMinorSchema = z.number().int().min(0);
+const productVersionMajorSchema = z.number().int().min(CORE_VALIDATIONS.productVersionMajor.min);
+const productVersionMinorSchema = z.number().int().min(CORE_VALIDATIONS.productVersionMinor.min);
 
-const redisTilesetStorageParamsSchema = z.object({ ttl: z.number().int().min(0).optional() }).strict();
+const redisTilesetStorageParamsSchema = z
+  .object({ ttl: z.number().int().min(CORE_VALIDATIONS.redisTtl.min).max(CORE_VALIDATIONS.redisTtl.max).optional() })
+  .strict();
 
 export const productTypeSchema: ZodType<RasterProductTypes> = z.nativeEnum(RasterProductTypes);
 export const resourceIdSchema = z
@@ -85,7 +96,7 @@ export const revisionObjectSchema = z
     id: revisionIdSchema,
     layerId: layerIdSchema,
     revisionState: z.nativeEnum(RevisionState),
-    ingestionCycle: z.number().int().min(1),
+    ingestionCycle: z.number().int().min(CORE_VALIDATIONS.ingestionCycle.min),
     productVersionMajor: productVersionMajorSchema,
     productVersionMinor: productVersionMinorSchema,
     ingestionDateUTC: z.coerce.date(),
@@ -96,8 +107,8 @@ export const revisionObjectSchema = z
     minResolutionMeter: partObjectSchema.shape.sourceResolutionMeter,
     maxHorizontalAccuracyCE90: partObjectSchema.shape.horizontalAccuracyCE90,
     minHorizontalAccuracyCE90: partObjectSchema.shape.horizontalAccuracyCE90,
-    srs: z.literal('4326'),
-    srsName: z.literal('WGS84GEO'),
+    srs: z.literal(SRS[4326].code),
+    srsName: z.literal(SRS[4326].name),
     regions: z.array(z.string().min(1)).min(1),
     classification: z
       .string()
