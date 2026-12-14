@@ -1,11 +1,15 @@
 import { zoomLevelToResolutionDeg, zoomLevelToResolutionMeter } from '@map-colonies/mc-utils';
-import { Domain, ProductType } from '@map-colonies/types';
+import { Domain, ProductType, RecordStatus } from '@map-colonies/types';
 import { ValidationRules } from '../../types/core';
 import { pickEnum } from '../../utils/helpers.utils';
 
 export const RASTER_DOMAIN = Domain.RASTER;
 
 /* eslint-disable @typescript-eslint/naming-convention */
+export const RasterProductStatus = pickEnum(RecordStatus, ['PUBLISHED', 'UNPUBLISHED']);
+
+export type RasterProductStatus = (typeof RasterProductTypes)[keyof typeof RasterProductTypes];
+
 export const RasterProductTypes = pickEnum(ProductType, [
   'ORTHOPHOTO',
   'ORTHOPHOTO_HISTORY',
@@ -18,6 +22,8 @@ export const RasterProductTypes = pickEnum(ProductType, [
   'RASTER_VECTOR_BEST',
 ]);
 
+export type RasterProductTypes = (typeof RasterProductTypes)[keyof typeof RasterProductTypes];
+
 export const RevisionState = {
   ACTIVE: 'ACTIVE',
   SUPERSEDED: 'SUPERSEDED',
@@ -28,8 +34,6 @@ export const RevisionState = {
 export type RevisionState = (typeof RevisionState)[keyof typeof RevisionState];
 
 export const GEODETIC_GRIDS: readonly string[] = ['WorldCRS84'];
-
-export type RasterProductTypes = (typeof RasterProductTypes)[keyof typeof RasterProductTypes];
 
 export const RASTER_PRODUCT_TYPE_LIST = Object.values(RasterProductTypes);
 

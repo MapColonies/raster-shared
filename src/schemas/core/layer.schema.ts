@@ -1,14 +1,15 @@
-import { RasterLinkType, RecordStatus, RecordType } from '@map-colonies/types';
+import { RasterLinkType, RecordType } from '@map-colonies/types';
 import { z, type ZodType } from 'zod';
 import {
   CORE_VALIDATIONS,
   GEODETIC_GRIDS,
   MAX_ZOOM_LEVEL,
-  RevisionState,
+  RasterProductStatus,
   RasterProductTypes,
+  RevisionState,
+  SRS,
   TileOutputFormat,
   Transparency,
-  SRS,
 } from '../../constants';
 import { multiPolygonSchema, polygonSchema } from './geo.schema';
 import { urlSchema } from './link.schema';
@@ -43,7 +44,7 @@ export const layerSchema = z
     productId: resourceIdSchema,
     productType: productTypeSchema,
     recordType: z.literal(RecordType.RECORD_RASTER),
-    productStatus: z.nativeEnum(RecordStatus),
+    productStatus: z.nativeEnum(RasterProductStatus),
   })
   .strict()
   .describe('layerSchema');

@@ -98,7 +98,6 @@ components:
       enum:
         - PUBLISHED
         - UNPUBLISHED
-        - BEING_DELETED
       description: Layer's publication status
     ProductSubType:
       type: string
