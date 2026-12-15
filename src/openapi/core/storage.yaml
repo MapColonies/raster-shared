@@ -24,6 +24,11 @@ components:
       type: string
       pattern: ^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$
       description: S3 bucket that holds the tiles, following S3 bucket naming rules
+    S3Prefix:
+      type: string
+      minLength: 1
+      description: s3 object key prefix
+      example: /eeb97b9c-da0b-4273-b2e5-2bd9d07dc01f/9f726f72-d4fe-413d-86e8-076926318093
     StorageProvider:
       type: string
       enum:
