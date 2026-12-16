@@ -1,4 +1,4 @@
-openapi: '3.0.1'
+openapi: '3.1.1'
 info:
   title: Layer metadata definitions
   version: 1.0.0
@@ -42,7 +42,8 @@ components:
       type: string
       format: uuid
       description: Layer's identifier
-      example: c52d8189-7e07-456a-8c6b-53859523c3e9
+      examples:
+        - c52d8189-7e07-456a-8c6b-53859523c3e9
     MaxHorizontalAccuracyCE90:
       type: number
       minimum: 0.01
@@ -88,7 +89,8 @@ components:
       type: string
       pattern: ^[A-Za-z]{1}[A-Za-z0-9_]{0,36}$
       description: Layer's external identifier, must start with a letter and contain only letters, numbers and underscores
-      example: BLUE_MARBLE
+      examples:
+        - BLUE_MARBLE
     ProductName:
       type: string
       description: Layer's external name

@@ -1,4 +1,4 @@
-openapi: '3.0.1'
+openapi: '3.1.1'
 info:
   title: Tileset definitions
   version: 1.0.0
@@ -18,7 +18,7 @@ components:
       minItems: 1
       items:
         $ref: '#/components/schemas/Grid'
-      description: Tiling grids of the tileset. When omitted, the service serving the tiles uses its default grids.
+      description: Tiling grids
     TileMimeFormat:
       type: string
       enum:

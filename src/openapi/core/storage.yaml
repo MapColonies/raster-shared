@@ -1,4 +1,4 @@
-openapi: '3.0.1'
+openapi: '3.1.1'
 info:
   title: Storage definitions
   version: 1.0.0
@@ -8,18 +8,21 @@ components:
       type: string
       minLength: 1
       description: Path of the tiles, relative to the file system storage root
-      example: output/tiles
+      examples:
+        - output/tiles
     RedisPrefix:
       type: string
       minLength: 1
       description: Full Redis key prefix
-      example: BLUE_MARBLE-Orthophoto-redis_WorldCRS84
+      examples:
+        - BLUE_MARBLE-Orthophoto-redis_WorldCRS84
     RedisTtl:
       type: integer
       format: int32
       minimum: 0
       description: Time to live, in seconds
-      example: 86400
+      examples:
+        - 86400
     S3Bucket:
       type: string
       pattern: ^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$
@@ -28,7 +31,8 @@ components:
       type: string
       minLength: 1
       description: s3 object key prefix
-      example: /eeb97b9c-da0b-4273-b2e5-2bd9d07dc01f/9f726f72-d4fe-413d-86e8-076926318093
+      examples:
+        - /eeb97b9c-da0b-4273-b2e5-2bd9d07dc01f/9f726f72-d4fe-413d-86e8-076926318093
     StorageProvider:
       type: string
       enum:

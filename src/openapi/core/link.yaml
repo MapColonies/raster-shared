@@ -1,4 +1,4 @@
-openapi: '3.0.1'
+openapi: '3.1.1'
 info:
   title: Link definitions
   version: 1.0.0
@@ -7,7 +7,8 @@ components:
     LinkDescription:
       type: string
       description: Link's description
-      example: WMTS capabilities
+      examples:
+        - WMTS capabilities
     LinkType:
       type: string
       enum:
@@ -27,4 +28,5 @@ components:
       type: string
       pattern: ^https?://[^\s/$.?#].[^\s]*$
       description: http(s) URL
-      example: https://tiles.example.com/wmts/1.0.0/WMTSCapabilities.xml
+      examples:
+        - https://tiles.example.com/wmts/1.0.0/WMTSCapabilities.xml
