@@ -32,11 +32,14 @@ components:
       type: string
       description: Ingestion date
       format: date-time
+    Keyword:
+      description: Keyword
+      type: string
+      minLength: 1
     Keywords:
       type: array
       items:
-        type: string
-        minLength: 1
+        $ref: '#/components/schemas/Keyword'
       description: Layer's keywords
     LayerId:
       type: string
