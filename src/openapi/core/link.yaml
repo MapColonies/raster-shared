@@ -1,0 +1,32 @@
+openapi: '3.1.1'
+info:
+  title: Link definitions
+  version: 1.0.0
+components:
+  schemas:
+    LinkDescription:
+      type: string
+      description: Link's description
+      examples:
+        - WMTS capabilities
+    LinkType:
+      type: string
+      enum:
+        - LEGEND_DOC
+        - LEGEND_IMG
+        - THUMBNAIL_S
+        - THUMBNAIL_M
+        - THUMBNAIL_L
+        - WMTS
+        - WMS
+        - WFS
+        - WMTS_KVP
+        - WMTS_BASE
+        - WMS_BASE
+      description: Kind of link
+    Url:
+      type: string
+      pattern: ^https?://[^\s/$.?#].[^\s]*$
+      description: http(s) URL
+      examples:
+        - https://tiles.example.com/wmts/1.0.0/WMTSCapabilities.xml

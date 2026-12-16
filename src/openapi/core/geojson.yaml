@@ -1,4 +1,4 @@
-openapi: '3.0.1'
+openapi: '3.1.1'
 info:
   title: GeoJSON definitions
   version: 1.0.0
@@ -34,14 +34,24 @@ components:
         - $ref: '#/components/schemas/MultiPoint'
         - $ref: '#/components/schemas/MultiLineString'
         - $ref: '#/components/schemas/MultiPolygon'
+    Longitude:
+      type: number
+      minimum: -180
+      maximum: 180
+      description: Longitude, in degrees
+    Latitude:
+      type: number
+      minimum: -90
+      maximum: 90
+      description: Latitude, in degrees
     Point2D:
       type: array
-      maxItems: 2
+      description: Position as longitude and latitude
       minItems: 2
-      items:
-        type: number
-        minimum: -180
-        maximum: 180
+      prefixItems:
+        - $ref: '#/components/schemas/Longitude'
+        - $ref: '#/components/schemas/Latitude'
+      items: false
     Point:
       type: object
       description: GeoJSON Point
@@ -53,15 +63,14 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - Point
+          const: Point
         coordinates:
           $ref: '#/components/schemas/Point2D'
         bbox:
           $ref: '#/components/schemas/BBox'
-      example:
-        type: Point
-        coordinates: [-180, -90]
+      examples:
+        - type: Point
+          coordinates: [-180, -90]
     LineString:
       type: object
       description: GeoJSON LineString
@@ -73,8 +82,7 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - LineString
+          const: LineString
         coordinates:
           type: array
           minItems: 2
@@ -82,9 +90,9 @@ components:
             $ref: '#/components/schemas/Point2D'
         bbox:
           $ref: '#/components/schemas/BBox'
-      example:
-        type: LineString
-        coordinates: [[-180, -90], [180, 90]]
+      examples:
+        - type: LineString
+          coordinates: [[-180, -90], [180, 90]]
     Polygon:
       type: object
       description: GeoJSON Polygon
@@ -96,8 +104,7 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - Polygon
+          const: Polygon
         coordinates:
           type: array
           items:
@@ -107,9 +114,9 @@ components:
               $ref: '#/components/schemas/Point2D'
         bbox:
           $ref: '#/components/schemas/BBox'
-      example:
-        type: Polygon
-        coordinates: [[[-180, -90], [180, -90], [180, 90], [-180, 90], [-180, -90]]]
+      examples:
+        - type: Polygon
+          coordinates: [[[-180, -90], [180, -90], [180, 90], [-180, 90], [-180, -90]]]
     MultiPoint:
       type: object
       description: GeoJSON MultiPoint
@@ -121,17 +128,16 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - MultiPoint
+          const: MultiPoint
         coordinates:
           type: array
           items:
             $ref: '#/components/schemas/Point2D'
         bbox:
           $ref: '#/components/schemas/BBox'
-      example:
-        type: MultiPoint
-        coordinates: [[-180, -90], [180, 90]]
+      examples:
+        - type: MultiPoint
+          coordinates: [[-180, -90], [180, 90]]
     MultiLineString:
       type: object
       description: GeoJSON MultiLineString
@@ -143,8 +149,7 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - MultiLineString
+          const: MultiLineString
         coordinates:
           type: array
           items:
@@ -154,9 +159,9 @@ components:
               $ref: '#/components/schemas/Point2D'
         bbox:
           $ref: '#/components/schemas/BBox'
-      example:
-        type: MultiLineString
-        coordinates: [[[-180, -90], [180, 90]], [[-180, 90], [180, 90]]]
+      examples:
+        - type: MultiLineString
+          coordinates: [[[-180, -90], [180, 90]], [[-180, 90], [180, 90]]]
     MultiPolygon:
       type: object
       description: GeoJSON MultiPolygon
@@ -168,8 +173,7 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - MultiPolygon
+          const: MultiPolygon
         coordinates:
           type: array
           items:
@@ -181,9 +185,9 @@ components:
                 $ref: '#/components/schemas/Point2D'
         bbox:
           $ref: '#/components/schemas/BBox'
-      example:
-        type: MultiPolygon
-        coordinates: [[[[-180, -90], [0, -90], [0, 90], [-180, 90], [-180, -90]]], [[[0, -90], [180, -90], [180, 90], [0, 90], [0, -90]]]]
+      examples:
+        - type: MultiPolygon
+          coordinates: [[[[-180, -90], [0, -90], [0, 90], [-180, 90], [-180, -90]]], [[[0, -90], [180, -90], [180, 90], [0, 90], [0, -90]]]]
     GeometryCollection:
       type: object
       description: GeoJSON GeometryCollection
@@ -195,8 +199,7 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - GeometryCollection
+          const: GeometryCollection
           description: custom properties
         geometries:
           type: array
@@ -206,10 +209,16 @@ components:
           $ref: '#/components/schemas/BBox'
     BBox:
       type: array
+      description: Bounding box as minimum longitude, minimum latitude, maximum longitude and maximum latitude
       minItems: 4
-      items:
-        type: number
-      example: [-180, -90, 180, 90]
+      prefixItems:
+        - $ref: '#/components/schemas/Longitude'
+        - $ref: '#/components/schemas/Latitude'
+        - $ref: '#/components/schemas/Longitude'
+        - $ref: '#/components/schemas/Latitude'
+      items: false
+      examples:
+        - [-180, -90, 180, 90]
     Feature:
       required:
         - type
@@ -218,21 +227,16 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - Feature
+          const: Feature
         id:
-          oneOf:
-            - type: number
-            - type: string
+          type: [number, string]
         properties:
-          type: object
-          nullable: true
+          type: [object, 'null']
         geometry:
-          type: object
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/GeometryCollection'
             - $ref: '#/components/schemas/Geometry'
+            - type: 'null'
         bbox:
           $ref: '#/components/schemas/BBox'
     FeatureCollection:
@@ -244,8 +248,7 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - FeatureCollection
+          const: FeatureCollection
         features:
           type: array
           items:
