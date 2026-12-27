@@ -1,6 +1,8 @@
 import z from 'zod';
 import { CORE_VALIDATIONS, INGESTION_VALIDATIONS } from '../../constants';
+import { ingestionDateUTCSchema } from './dates.schema';
 import { featureSchema, multiPolygonSchema, polygonSchema } from './geo.schema';
+import { versionSchema } from './job.schema';
 
 export const aggregationFeaturePropertiesSchema = z
   .object({
@@ -67,6 +69,8 @@ export const aggregationFeaturePropertiesSchema = z
         { message: 'Sensors should be an array' }
       )
       .min(1, { message: 'Sensors should have an array length of at least 1' }),
+    ingestionDateUTC: ingestionDateUTCSchema.optional(),
+    productVersion: versionSchema.optional(),
   })
   .strict()
   .refine(
@@ -89,7 +93,15 @@ export const aggregationFeaturePropertiesSchema = z
   .describe('aggregationLayerMetadataSchema')
   .describe('aggregationFeaturePropertiesSchema');
 
+export const exportAggregationFeaturePropertiesSchema = aggregationFeaturePropertiesSchema
+  .and(z.object({ ingestionDateUTC: ingestionDateUTCSchema, productVersion: versionSchema }))
+  .describe('exportAggregationFeaturePropertiesSchema');
+
 export const aggregationFeatureSchema = featureSchema(
   polygonSchema.or(multiPolygonSchema).or(z.null()),
   aggregationFeaturePropertiesSchema.or(z.null())
 ).describe('aggregationFeatureSchema');
+
+export const exportAggregationFeatureSchema = featureSchema(polygonSchema.or(multiPolygonSchema), exportAggregationFeaturePropertiesSchema).describe(
+  'exportAggregationFeatureSchema'
+);
