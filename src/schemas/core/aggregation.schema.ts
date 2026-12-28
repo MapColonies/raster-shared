@@ -98,11 +98,12 @@ export const aggregationFeatureSchema = featureSchema(
   aggregationFeaturePropertiesSchema.or(z.null())
 ).describe('aggregationFeatureSchema');
 
-export const exportAggregationFeaturePropertiesSchema = aggregationPropertiesBaseSchema
+export const filteredAggregationFeaturePropertiesSchema = aggregationPropertiesBaseSchema
   .extend({ ingestionDateUTC: ingestionDateUTCSchema, productVersion: versionSchema })
   .superRefine(validateAggregationProperties)
-  .describe('exportAggregationFeaturePropertiesSchema');
+  .describe('filteredAggregationFeaturePropertiesSchema');
 
-export const exportAggregationFeatureSchema = featureSchema(polygonSchema.or(multiPolygonSchema), exportAggregationFeaturePropertiesSchema).describe(
-  'exportAggregationFeatureSchema'
-);
+export const filteredAggregationFeatureSchema = featureSchema(
+  polygonSchema.or(multiPolygonSchema),
+  filteredAggregationFeaturePropertiesSchema
+).describe('filteredAggregationFeatureSchema');
