@@ -1,7 +1,7 @@
 import z from 'zod';
 import { IMetadataCommonModel, RecordStatus, TilesMimeFormat } from '@map-colonies/types';
 import { TileOutputFormat, Transparency } from '../../constants/core';
-import { aggregationFeatureSchema } from '../../schemas';
+import { aggregationFeatureSchema, filteredAggregationFeatureSchema } from '../../schemas';
 
 // eslint-disable-next-line @typescript-eslint/consistent-type-definitions
 export type RasterLayerMetadata = {
@@ -33,3 +33,4 @@ export type RasterLayerMetadata = {
 } & IMetadataCommonModel;
 
 export type AggregationFeature = z.infer<typeof aggregationFeatureSchema>;
+export type FilteredAggregationFeature = z.infer<typeof filteredAggregationFeatureSchema>;
