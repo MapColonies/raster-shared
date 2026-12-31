@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [9.1.0](https://github.com/MapColonies/raster-shared/compare/v9.0.0...v9.1.0) (2026-12-31)
+
+
+### Features
+
+* add filtered aggregation schema with ingestionDateUTC and productVersion (MAPCO-13063) ([#235](https://github.com/MapColonies/raster-shared/issues/235)) ([91878f4](https://github.com/MapColonies/raster-shared/commit/91878f44f273866cec63117771bd47c6eb5b8924))
+
 ## [9.0.0](https://github.com/MapColonies/raster-shared/compare/v8.3.0...v9.0.0) (2026-09-23)
 
 
